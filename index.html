@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Archivio Fonografico Torinese</title>
+<meta name="description" content="La memoria storica della musica dal vivo torinese: i concerti dell'archivio, con copertine e playlist YouTube.">
+<link rel="icon" href="icona.png"><link rel="apple-touch-icon" href="icona.png">
+<link rel="canonical" href="https://archiviofonograficotorinese.github.io/recordings/">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT">
+<meta property="og:title" content="Archivio Fonografico Torinese">
+<meta property="og:description" content="La memoria storica della musica dal vivo torinese: i concerti dell'archivio, con copertine, anteprime audio e playlist YouTube.">
+<meta property="og:url" content="https://archiviofonograficotorinese.github.io/recordings/"><meta property="og:image" content="https://archiviofonograficotorinese.github.io/recordings/anteprima-social.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Passion+One:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--crema:#f8f4e1;--nero:#17120f;--rosso:#dd5f50;--scuro:#a8301f;--grigio:#b9ada0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nero);color:var(--crema);color-scheme:dark;font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+.in{max-width:1400px;margin:auto;padding-inline:max(4vw,16px)}
+h1,h2,.n{font-family:"Passion One",Impact,sans-serif;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--crema);color:var(--nero);overflow:hidden}
+header .in{display:grid;grid-template-columns:1fr minmax(260px,46%);align-items:center;gap:24px;padding-block:20px}
+header img{width:100%;height:auto;display:block;-webkit-mask:radial-gradient(closest-side,#000 97%,#0000);mask:radial-gradient(closest-side,#000 97%,#0000);aspect-ratio:1;max-width:540px;justify-self:end}
+h1{font-size:clamp(42px,7vw,92px);font-weight:700;line-height:.88}
+header p{max-width:42ch;margin:18px 0 24px;font-size:18px}
+.az{display:flex;flex-wrap:wrap;gap:10px}
+.b{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:var(--scuro);color:#fff;font-weight:600;text-decoration:none;cursor:pointer}
+.b.v{background:var(--nero);color:var(--crema)}.b:hover{filter:brightness(1.2)}
+@media(max-width:640px){header .in{grid-template-columns:1fr;gap:0;padding-block:8px 28px}header img{order:-1;width:min(62vw,250px);justify-self:center}header p{margin:12px 0 18px}}
+</style>
+<header><div class="in"><div>
+<h1>Archivio Fonografico Torinese</h1>
+<p>La memoria storica della musica dal vivo torinese. <span id="tot"></span></p>
+<div class="az"><button class="b" id="caso">Metti un disco a caso</button><a class="b v" href="https://www.youtube.com/@ArchivioFonograficoTorinese/">Canale YouTube</a><a class="b v" href="https://www.instagram.com/archiviofonograficotorinese/">Instagram</a></div>
+</div><img src="logo.webp" alt="Il sigillo rosso dell’archivio con un disco in vinile al centro" width="640" height="640"></div></header>
+<style>
+#anni{display:flex;align-items:flex-end;gap:4px;padding-top:28px;overflow-x:auto}
+#anni button{flex:1 0 46px;border:0;background:none;color:var(--grigio);padding:0;cursor:pointer;font-size:14px;line-height:28px}
+#anni i{display:block;background:#4a3c35;border-radius:4px 4px 0 0}
+#anni b{display:block;font-weight:600;font-size:13px;line-height:20px}
+#anni button:hover i{background:var(--grigio)}#anni [aria-pressed=true]{color:var(--crema)}#anni [aria-pressed=true] i{background:var(--rosso)}
+.f{position:sticky;top:0;z-index:2;background:var(--nero);border-bottom:1px solid #3a2f2a}
+.f .in{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;padding-block:12px}
+.f input,.f select{width:100%;height:48px;padding:0 14px;border:1px solid #5b4c44;border-radius:8px;background:#261e1a;color:var(--crema);font-size:16px}
+.f input::placeholder{color:var(--grigio)}
+@media(max-width:640px){.f .in{grid-template-columns:1fr 1fr}.f input{grid-column:1/-1}}
+#st{display:flex;justify-content:space-between;align-items:center;min-height:56px;color:var(--grigio)}
+#st button{min-height:44px;border:0;background:none;color:var(--crema);text-decoration:underline;cursor:pointer}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px 18px;padding-bottom:64px}
+#g article{display:flex;flex-direction:column;outline-offset:8px}#g a{display:block;text-decoration:none;flex:1}
+.p{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;width:100%;min-height:44px;margin-top:10px;padding:0 12px;border:0;border-radius:8px;background:#30261f;color:var(--crema);font-size:14px;text-align:left;cursor:pointer}
+.p:hover{background:#43352c}.p span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.p em{font-style:normal;color:var(--grigio);font-variant-numeric:tabular-nums}
+.p i{flex:none;width:12px;height:14px;background:var(--rosso);clip-path:polygon(0 0,100% 50%,0 100%)}.p.on i{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+.p u{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--rosso);transform:scaleX(0);transform-origin:left}.p.att em{opacity:.4}
+#g img{position:absolute;width:300%;height:400%;max-width:none}
+#g .i{position:relative;overflow:hidden;aspect-ratio:426/240;border-radius:6px;background:#2c231f;transition:transform .2s}
+#g a:hover .i{transform:scale(1.03)}#g a:hover .n{color:var(--rosso)}
+#g .n{display:block;font-size:24px;margin:12px 0 4px}
+#g span{display:block;line-height:1.35}#g small{display:block;font-size:14px;color:var(--grigio);margin-top:4px}
+#g .su .i{outline:5px solid var(--rosso);outline-offset:3px}
+@media(max-width:640px){#g{grid-template-columns:1fr 1fr;gap:22px 12px}#g .n{font-size:20px;margin-top:9px}#g span{font-size:14px}#g small{font-size:13px}}
+footer{background:var(--rosso);color:var(--nero)}footer .in{padding-block:36px}footer h2{font-size:clamp(32px,5vw,52px)}footer p{max-width:60ch;margin:10px 0 0;font-weight:600}
+</style>
+<div class="in"><div id="anni" role="group" aria-label="Filtra per anno"></div></div>
+<div class="f"><div class="in"><input id="q" type="search" placeholder="Cerca artista, titolo o locale" aria-label="Cerca artista, titolo o locale"><select id="loc" aria-label="Locale"><option value="">Tutti i locali</option></select><select id="ord" aria-label="Ordine"><option value="k">Dalla A alla Z</option><option value="d">Dal più recente</option><option value="v">Dal più vecchio</option></select></div></div>
+<main class="in"><div id="st"><span id="num" aria-live="polite"></span><button id="az" hidden>Togli i filtri</button></div><div id="g"></div></main>
+<footer><div class="in"><h2>Registrato dal vivo, da ascoltare liberamente</h2><p>Ogni copertina apre la playlist completa del concerto su YouTube.</p></div></footer>
+<script src="dati.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,"'").toLowerCase();
+const mesi='gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split(' ');
+const data=c=>{if(!c.d)return c.y.join(' e ');const[a,m,g]=c.d.split('-');return`${+g} ${mesi[m-1]} ${a}`};
+const dove=c=>c.l+(c.c&&!c.l.includes(c.c)?', '+c.c:'');
+let anno='',pronto=false;
+const conta={},locali={};
+CONCERTI.forEach(c=>{c.x=norm([c.a,c.t,c.l,c.c,...c.y].join(' '));c.s=c.d||c.y.at(-1);c.y.forEach(y=>conta[y]=(conta[y]||0)+1);locali[c.l]=(locali[c.l]||0)+1});
+const anni=Object.keys(conta).sort(),max=Math.max(...Object.values(conta));
+$('tot').textContent=`${CONCERTI.length} concerti registrati dal ${anni[0]} al ${anni.at(-1)}, da riascoltare per intero.`;
+$('anni').innerHTML=anni.map(y=>`<button data-y="${y}" aria-pressed="false" aria-label="${y}, ${conta[y]} concerti"><b>${conta[y]}</b><i style="height:${Math.max(4,conta[y]/max*84)}px"></i>${y}</button>`).join('');
+$('loc').innerHTML+=Object.entries(locali).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([l,n])=>`<option value="${esc(l)}">${esc(l)} (${n})</option>`).join('');
+function disegna(){
+ const q=norm($('q').value.trim()).split(/\s+/),l=$('loc').value,o=$('ord').value;
+ const r=CONCERTI.filter(c=>q.every(w=>c.x.includes(w))&&(!l||c.l===l)&&(!anno||c.y.includes(anno)));
+ if(o!=='k')r.sort((a,b)=>(o==='d'?-1:1)*(a.s<b.s?-1:a.s>b.s?1:0));
+ $('g').innerHTML=r.map(c=>`<article id="c-${c.id}" tabindex="-1"><a href="https://www.youtube.com/playlist?list=${c.id}" target="_blank" rel="noopener"><div class="i"><img src="copertine-${String(c.f[0]).padStart(2,0)}.webp" alt="" loading="lazy" style="left:${-(c.f[1]%3)*100}%;top:${-Math.floor(c.f[1]/3)*100}%"></div><strong class="n">${esc(c.a)}</strong><span>${esc(c.t)}</span><small>${esc(dove(c))}<br>${data(c)}</small></a>${c.p===undefined?"":`<button class="p" data-id="${c.id}" aria-label="Ascolta 30 secondi di ${esc(c.a)}"><i></i><span>${esc(c.p||"Dal concerto")}</span><em>0:30</em><u></u></button>`}</article>`).join('');
+ $('num').textContent=r.length?`${r.length} ${r.length===1?'concerto':'concerti'}`:'Nessun concerto trovato: prova con un altro nome.';
+ $('az').hidden=!(anno||l||$('q').value);
+ document.querySelectorAll('#anni button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===anno));if(typeof stato==='function'&&pronto)stato();
+}
+function pulisci(){anno='';$('q').value='';$('loc').value='';disegna()}
+$('anni').onclick=e=>{const b=e.target.closest('button');if(b){anno=anno===b.dataset.y?'':b.dataset.y;disegna()}};
+$('q').oninput=$('loc').onchange=$('ord').onchange=disegna;$('az').onclick=pulisci;
+$('caso').onclick=()=>{pulisci();const c=CONCERTI[Math.floor(Math.random()*CONCERTI.length)],e=$('c-'+c.id);e.classList.add('su');e.scrollIntoView({block:'center'});e.focus({preventScroll:true})};
+const au=new Audio();au.preload='none';let ora='',err='';
+const pul=()=>ora&&document.querySelector(`.p[data-id="${ora}"]`);
+function stato(){document.querySelectorAll('.p').forEach(b=>{const m=b.dataset.id===ora,d=au.duration||30;b.classList.toggle('on',m&&!au.paused);b.querySelector('em').textContent=b.dataset.id===err?'non disponibile':'0:'+String(Math.ceil(m?d-au.currentTime:30)).padStart(2,0);b.querySelector('u').style.transform=`scaleX(${m?au.currentTime/d:0})`})}
+$('g').addEventListener('click',e=>{const b=e.target.closest('.p');if(!b)return;err='';if(ora===b.dataset.id){au.paused?au.play().catch(()=>{}):au.pause()}else{ora=b.dataset.id;au.src='audio/'+ora+'.mp3';au.play().catch(x=>{if(x.name!=='AbortError'){err=ora;stato()}})}});
+for(const n of['play','pause','timeupdate'])au.addEventListener(n,stato);au.addEventListener('ended',()=>{ora='';stato()});
+disegna();pronto=true;
+}</script></body></html>
