@@ -140,6 +140,13 @@ def tratto_piu_intenso(audio):
     return max(range(max(1, len(e) - 30)), key=lambda i: sum(e[i:i + 30]))
 
 
+def guadagno(audio, da):
+    """dB da applicare per portare il tratto a -14 LUFS, come le altre anteprime."""
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-ss", str(da), "-t", "30", "-i", audio,
+                        "-af", "ebur128", "-f", "null", "-"], capture_output=True, text=True, check=True)
+    return -14 - float(re.findall(r"I:\s+(-?[\d.]+) LUFS", r.stderr)[-1])
+
+
 def anteprima(o):
     concerti = leggi()
     c = next((c for c in concerti if c["id"] == o.id), None)
@@ -148,7 +155,7 @@ def anteprima(o):
     if o.da is None:
         o.da = tratto_piu_intenso(o.audio)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(o.da), "-t", "30", "-i", o.audio,
-                    "-af", "afade=t=in:d=0.5,afade=t=out:st=28.5:d=1.5", "-ac", "2", "-ar", "48000",
+                    "-af", f"volume={guadagno(o.audio, o.da):.2f}dB,alimiter=limit=0.89:level=false,afade=t=in:d=0.5,afade=t=out:st=28.5:d=1.5", "-ac", "2", "-ar", "48000",
                     "-b:a", "256k", "-map_metadata", "-1", "-vn", str(RADICE / "audio" / f"{o.id}.mp3")], check=True)
     c["p"] = o.brano
     scrivi(concerti)
