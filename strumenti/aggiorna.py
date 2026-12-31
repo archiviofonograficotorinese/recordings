@@ -9,7 +9,7 @@
 Richiede yt-dlp e pillow (requirements.txt) e, per le anteprime, ffmpeg.
 Legge solo le pagine pubbliche delle playlist, non scarica audio da YouTube.
 """
-import argparse, io, json, re, subprocess, sys, unicodedata, urllib.request
+import argparse, array, io, json, re, subprocess, sys, unicodedata, urllib.request
 from pathlib import Path
 
 RADICE = Path(__file__).resolve().parent.parent
@@ -131,17 +131,28 @@ def aggiungi(o):
                      ensure_ascii=False, indent=1))
 
 
+def tratto_piu_intenso(audio):
+    """Secondo di inizio dei 30 secondi col volume medio più alto."""
+    pcm = array.array("h", subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", audio, "-ac", "1", "-ar", "4000", "-f", "s16le", "-"],
+        capture_output=True, check=True).stdout)
+    e = [sum(x * x for x in pcm[i:i + 4000]) for i in range(0, len(pcm), 4000)]
+    return max(range(max(1, len(e) - 30)), key=lambda i: sum(e[i:i + 30]))
+
+
 def anteprima(o):
     concerti = leggi()
     c = next((c for c in concerti if c["id"] == o.id), None)
     if not c:
         sys.exit("Prima aggiungi la playlist al catalogo.")
+    if o.da is None:
+        o.da = tratto_piu_intenso(o.audio)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(o.da), "-t", "30", "-i", o.audio,
                     "-af", "afade=t=in:d=0.5,afade=t=out:st=28.5:d=1.5", "-ac", "2", "-ar", "48000",
                     "-b:a", "256k", "-map_metadata", "-1", "-vn", str(RADICE / "audio" / f"{o.id}.mp3")], check=True)
     c["p"] = o.brano
     scrivi(concerti)
-    print(f"Anteprima creata: {c['a']}, «{o.brano}»")
+    print(f"Anteprima creata: {c['a']}, «{o.brano}», dal secondo {o.da:g}")
 
 
 p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -156,7 +167,7 @@ q = sp.add_parser("anteprima")
 q.add_argument("id")
 q.add_argument("--audio", required=True)
 q.add_argument("--brano", required=True)
-q.add_argument("--da", type=float, default=0)
+q.add_argument("--da", type=float, help="se manca, sceglie il tratto più intenso")
 q.set_defaults(fn=anteprima)
 if __name__ == "__main__":
     o = p.parse_args()
