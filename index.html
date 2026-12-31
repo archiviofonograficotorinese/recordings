@@ -68,16 +68,17 @@ header p{max-width:42ch;margin:18px 0 24px;font-size:18px}
 #g .su .i{outline:5px solid var(--rosso);outline-offset:3px}
 @media(max-width:640px){#g{grid-template-columns:1fr 1fr;gap:22px 12px}#g .n{font-size:20px;margin-top:9px}#g span{font-size:14px}#g small{font-size:13px}}
 footer{background:var(--rosso);color:var(--nero)}footer .in{padding-block:36px}footer h2{font-size:clamp(32px,5vw,52px)}footer p{max-width:60ch;margin:10px 0 0;font-weight:600}
-.spf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:32px}.spf h3{grid-column:1/-1;margin:0;font-size:18px}
-.spf a{display:block;padding:20px;border-radius:8px;background:var(--crema);color:var(--nero);text-decoration:none}.spf img{display:block;width:auto;height:120px;max-width:100%;object-fit:contain;object-position:left;margin-bottom:16px}.spf img[src*=barrio]{padding-block:22px}.spf .n{display:block;font-size:28px}
-.spf span{display:block;margin:6px 0 10px}.spf small{font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:3px}.spf a:hover .n{color:var(--scuro)}
+.spf{display:flex;flex-wrap:wrap;align-items:center;gap:16px 48px;margin-top:32px;color:var(--crema)}.spf h3{flex-basis:100%;margin:0;font-size:19px}
+.spf a{display:grid;grid-template-columns:auto auto;align-items:center;column-gap:16px;min-height:44px;text-decoration:none;font-size:19px;font-weight:600;line-height:1.3}.spf img{width:auto;height:72px;grid-row:span 2}.spf img:not([alt=""]){height:44px}
+.spf b{align-self:end}.spf small{font-size:19px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.spf b+small{align-self:start}.spf img+small{grid-row:span 2}.spf a:hover small{text-decoration-thickness:3px}
+@media(max-width:640px){.spf a{column-gap:12px}.spf img:not([alt=""]){height:36px}}
 .co{margin-top:32px}.co h3{margin:0;font-size:18px}.co a{display:inline-block;padding-block:10px;overflow-wrap:anywhere;text-underline-offset:3px}
 </style>
 <div class="in"><div id="anni" role="group" aria-label="Filtra per anno"></div></div>
 <div class="f"><div class="in"><input id="q" type="search" placeholder="Cerca artista, titolo o locale" aria-label="Cerca artista, titolo o locale"><select id="loc" aria-label="Locale"><option value="">Tutti i locali</option></select><select id="ord" aria-label="Ordine"><option value="k">Dalla A alla Z</option><option value="d">Dal più recente</option><option value="v">Dal più vecchio</option></select></div></div>
 <main class="in"><div id="st"><span id="num" aria-live="polite"></span><button id="az" hidden>Togli i filtri</button></div><div id="g"></div></main>
 <footer><div class="in"><h2>Registrato dal vivo, da ascoltare liberamente</h2><p>Ogni copertina apre la playlist completa del concerto su YouTube.</p>
-<div class="spf"><h3>Sponsor</h3><a href="https://www.noleggio-audio-luci.net" target="_blank" rel="noopener"><img src="sponsor-moonwalk.webp" alt="" width="341" height="360"><strong class="n">Moonwalk Service Audio e Luci</strong><span>Noleggio audio e luci</span><small>www.noleggio-audio-luci.net</small></a><a href="https://elbarrio.it/" target="_blank" rel="noopener"><img src="sponsor-elbarrio.webp" alt="" width="782" height="200"><strong class="n">El Barrio</strong><span>Ospita l’associazione Archivio Fonografico Torinese</span><small>elbarrio.it</small></a></div>
+<div class="spf"><h3>Sponsor</h3><a href="https://www.noleggio-audio-luci.net" target="_blank" rel="noopener"><img src="sponsor-moonwalk-chiaro.webp" alt="" width="341" height="360"><b>Moonwalk Service Audio e Luci</b><small>www.noleggio-audio-luci.net</small></a><a href="https://elbarrio.it/" target="_blank" rel="noopener"><img src="sponsor-elbarrio-chiaro.webp" alt="El Barrio" width="782" height="200"><small>elbarrio.it</small></a></div>
 <section class="co" aria-labelledby="contatti"><h3 id="contatti">Contatti</h3><p>Per scrivere all’associazione: <a href="mailto:archiviofonograficotorinese@gmail.com">archiviofonograficotorinese@gmail.com</a></p></section></div></footer>
 <script src="dati.js"></script>
 <script>{
