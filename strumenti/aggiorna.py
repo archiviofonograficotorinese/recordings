@@ -156,7 +156,7 @@ def anteprima(o):
         o.da = tratto_piu_intenso(o.audio)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(o.da), "-t", "30", "-i", o.audio,
                     "-af", f"volume={guadagno(o.audio, o.da):.2f}dB,alimiter=limit=0.89:level=false,afade=t=in:d=0.5,afade=t=out:st=28.5:d=1.5", "-ac", "2", "-ar", "48000",
-                    "-b:a", "256k", "-map_metadata", "-1", "-vn", str(RADICE / "audio" / f"{o.id}.mp3")], check=True)
+                    "-b:a", "320k", "-map_metadata", "-1", "-vn", str(RADICE / "audio" / f"{o.id}.mp3")], check=True)
     c["p"] = o.brano
     scrivi(concerti)
     print(f"Anteprima creata: {c['a']}, «{o.brano}», dal secondo {o.da:g}")
