@@ -73,7 +73,15 @@ footer{background:var(--rosso);color:var(--nero)}footer .in{padding-block:36px}f
 .spf b{align-self:end}.spf small{font-size:19px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.spf b+small{align-self:start}.spf img+small{grid-row:span 2}.spf a:hover small{text-decoration-thickness:3px}
 @media(max-width:640px){.spf a{column-gap:12px}.spf img:not([alt=""]){height:36px}}
 .co{margin-top:32px}.co h3{margin:0;font-size:18px}.co a{display:inline-block;padding-block:10px;overflow-wrap:anywhere;text-underline-offset:3px}
+.chi{background:var(--rosso);color:var(--nero)}.chi .in{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 48px;padding-block:28px}
+.chi h2{font-size:28px;font-weight:400}.chi p{max-width:44ch;margin:8px 0 0;font-weight:600;text-wrap:pretty}
+@media(max-width:820px){.chi .in{grid-template-columns:1fr}.chi h2{font-size:26px}.chi p{max-width:60ch;margin-top:4px}}
 </style>
+<section class="chi" aria-label="L’archivio in breve"><div class="in">
+<div><h2>Di cosa ci occupiamo</h2><p>Teniamo viva la memoria della musica dal vivo a Torino e in Piemonte. Siamo un’associazione e non guadagniamo da ciò che pubblichiamo.</p></div>
+<div><h2>Cosa facciamo</h2><p>Curiamo mix e mastering dei concerti e li pubblichiamo su YouTube. Offriamo mix gratuiti ai gruppi di base che hanno bisogno di supporto tecnico.</p></div>
+<div><h2>A cosa serve</h2><p>A riascoltare liberamente i concerti, a sostenere chi suona dal vivo e a dare a chi lavora con l’audio registrazioni e multitraccia su cui esercitarsi.</p></div>
+</div></section>
 <div class="in"><div id="anni" role="group" aria-label="Filtra per anno"></div></div>
 <div class="f"><div class="in"><input id="q" type="search" placeholder="Cerca artista, titolo o locale" aria-label="Cerca artista, titolo o locale"><select id="loc" aria-label="Locale"><option value="">Tutti i locali</option></select><select id="ord" aria-label="Ordine"><option value="k">Dalla A alla Z</option><option value="d">Dal più recente</option><option value="v">Dal più vecchio</option></select></div></div>
 <main class="in"><div id="st"><span id="num" aria-live="polite"></span><button id="az" hidden>Togli i filtri</button></div><div id="g"></div></main>
