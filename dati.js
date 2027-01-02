@@ -146,7 +146,7 @@ const CONCERTI=[
 {"id": "PLd0_4PvU_x-pwWU4s-xwpk4zsLiG-CKVq", "a": "Raige", "t": "Live at Lapsus 2013", "l": "Lapsus", "c": "Torino", "d": "2013-03-02", "y": ["2013"], "k": "raige", "f": [13, 0], "p": ""},
 {"id": "PLd0_4PvU_x-qb4KUhJj_GMpwpHyF1hs3-", "a": "Readyrockdee", "t": "Turin sessions", "l": "El Barrio", "c": "Torino", "d": "2025-05-02", "y": ["2025"], "k": "readyrockdee", "f": [13, 1], "p": "Turin sessions"},
 {"id": "PLd0_4PvU_x-qzLJgs2nUzMy_S_bQpSL-2", "a": "Recount", "t": "T(O)HC2026", "l": "El Barrio", "c": "Torino", "d": "2026-02-27", "y": ["2026"], "k": "recount", "f": [13, 2], "p": "Boya"},
-{"id": "PLd0_4PvU_x-qTLjrPqoLdLjPNWHeygvB6", "a": "Reverence", "t": "Live in Italy", "l": "Audiodrome", "c": "Moncalieri", "d": "2013-10-01", "y": ["2013"], "k": "reverence", "f": [13, 3], "p": "Evil never sleeps"},
+{"id": "PLd0_4PvU_x-qTLjrPqoLdLjPNWHeygvB6", "a": "Reverence", "t": "Live in Italy", "l": "Audiodrome", "c": "Moncalieri", "d": "2013-09-29", "y": ["2013"], "k": "reverence", "f": [13, 3], "p": "Evil never sleeps"},
 {"id": "PLd0_4PvU_x-q-sS8vYefaR61df6CBcRoh", "a": "Scanner", "t": "Live in Italy", "l": "El Barrio", "c": "Torino", "d": "2025-10-05", "y": ["2025"], "k": "scanner", "f": [13, 4], "p": "We are not alone"},
 {"id": "PLP-RhvyI3Z_U", "a": "Selce", "t": "CPR2026", "l": "Caselle", "c": "Torino", "d": "", "y": ["2026"], "k": "selce", "f": [13, 5], "p": "Polvere"},
 {"id": "PLd0_4PvU_x-rPcn-wlgKgF3cVLWFMjDYI", "a": "Sempre Peggio", "t": "Live in Torino", "l": "El Barrio", "c": "Torino", "d": "2024-11-04", "y": ["2024"], "k": "sempre peggio", "f": [13, 6], "p": "Miglior nemico"},
